@@ -1,5 +1,56 @@
 [
   {
+    "model": "ASM",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/asm",
+    "detected_at": "2026-12-15T01:17:18.466468+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 5,
+        "preview": [
+          "ASM Launch Webcast:",
+          "Slides",
+          "|",
+          "Recording",
+          "12/14/2026 04:04 PM"
+        ],
+        "full": [
+          "ASM Launch Webcast:",
+          "Slides",
+          "|",
+          "Recording",
+          "12/14/2026 04:04 PM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 1,
+        "preview": [
+          "11/18/2026 12:04 PM"
+        ],
+        "full": [
+          "11/18/2026 12:04 PM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [
+        {
+          "title": "Slides",
+          "url": "https://www.cms.gov/priorities/innovation/files/asm-launch-webcast-slides.pdf",
+          "type": "webinar"
+        },
+        {
+          "title": "Recording",
+          "url": "https://www.youtube.com/watch?v=sAkk9UjFBWk",
+          "type": "webinar"
+        }
+      ],
+      "removed": [],
+      "total_current": 27
+    }
+  },
+  {
     "model": "LEAD",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/lead",
     "detected_at": "2026-12-12T09:03:24.333276+00:00",
