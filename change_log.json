@@ -1,5 +1,52 @@
 [
   {
+    "model": "ACO REACH",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/aco-reach",
+    "detected_at": "2026-12-15T21:04:02.185392+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 3,
+        "preview": [
+          "The Substance Access BEI is only available to participants in states where the eligible hemp products are considered legal. More information is available on the",
+          "Substance Access BEI webpage",
+          "12/15/2026 10:19 AM"
+        ],
+        "full": [
+          "The Substance Access BEI is only available to participants in states where the eligible hemp products are considered legal. More information is available on the",
+          "Substance Access BEI webpage",
+          "12/15/2026 10:19 AM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 8,
+        "preview": [
+          "The Substance Access BEI is only available to participants in states where the eligible hemp products are considered legal.",
+          "The Substance Access BEI is also being made available to participants in",
+          "Enhancing Oncology Model",
+          "starting in performance period 6 and in the upcoming",
+          "LEAD Model"
+        ],
+        "full": [
+          "The Substance Access BEI is only available to participants in states where the eligible hemp products are considered legal.",
+          "The Substance Access BEI is also being made available to participants in",
+          "Enhancing Oncology Model",
+          "starting in performance period 6 and in the upcoming",
+          "LEAD Model",
+          ", which begins on January 1, 2027. More information is available in the",
+          "Substance Access BEI Frequently Asked Questions",
+          "12/10/2026 10:03 AM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [],
+      "removed": [],
+      "total_current": 32
+    }
+  },
+  {
     "model": "ASM",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/asm",
     "detected_at": "2026-12-15T01:17:18.466468+00:00",
