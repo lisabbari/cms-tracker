@@ -1,5 +1,79 @@
 [
   {
+    "model": "TEAM",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/team-model",
+    "detected_at": "2026-12-16T19:44:57.800922+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 2,
+        "preview": [
+          "TEAM APC Mapping Specifications (XLS)",
+          "12/16/2026 10:11 AM"
+        ],
+        "full": [
+          "TEAM APC Mapping Specifications (XLS)",
+          "12/16/2026 10:11 AM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 1,
+        "preview": [
+          "11/25/2026 10:17 AM"
+        ],
+        "full": [
+          "11/25/2026 10:17 AM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [],
+      "removed": [],
+      "total_current": 34
+    }
+  },
+  {
+    "model": "ASM",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/asm",
+    "detected_at": "2026-12-16T19:44:54.639230+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 2,
+        "preview": [
+          "ASM Reporting Methodology Guide",
+          "12/16/2026 11:51 AM"
+        ],
+        "full": [
+          "ASM Reporting Methodology Guide",
+          "12/16/2026 11:51 AM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 1,
+        "preview": [
+          "12/14/2026 04:04 PM"
+        ],
+        "full": [
+          "12/14/2026 04:04 PM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [
+        {
+          "title": "ASM Reporting Methodology Guide",
+          "url": "https://www.cms.gov/priorities/innovation/files/asm-rpt-methodology-guide.pdf",
+          "type": "report"
+        }
+      ],
+      "removed": [],
+      "total_current": 28
+    }
+  },
+  {
     "model": "ACO REACH",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/aco-reach",
     "detected_at": "2026-12-15T21:04:02.185392+00:00",
