@@ -1,5 +1,89 @@
 [
   {
+    "model": "ACCESS",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/access",
+    "detected_at": "2026-12-18T14:36:56.794026+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 7,
+        "preview": [
+          "Visit the dedicated webpage at",
+          "CMS.GOV/ACCESSCare",
+          ". The 10-year model offers rolling start dates. View",
+          "participating organizations",
+          "New tracks for heart failure, chronic obstructive pulmonary disease (COPD), substance use disorder, tobacco cessation, and chronic musculoskeletal (MSK) pain (follow-on period) start April 1, 2027. Current participants and applicants do not need to reapply to participate in the new tracks."
+        ],
+        "full": [
+          "Visit the dedicated webpage at",
+          "CMS.GOV/ACCESSCare",
+          ". The 10-year model offers rolling start dates. View",
+          "participating organizations",
+          "New tracks for heart failure, chronic obstructive pulmonary disease (COPD), substance use disorder, tobacco cessation, and chronic musculoskeletal (MSK) pain (follow-on period) start April 1, 2027. Current participants and applicants do not need to reapply to participate in the new tracks.",
+          "ACCESS Technical Guide (PDF)",
+          "12/18/2026 08:57 AM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 12,
+        "preview": [
+          "Visit the dedicated webpage",
+          ". The 10-year model offers rolling start dates. Visit the",
+          "participating organizations webpage",
+          "New tracks for heart failure, chronic obstructive pulmonary disease (COPD), substance use disorder, tobacco cessation, and chronic musculoskeletal (MSK) pain (follow-on period) start April 1, 2027. Complete the",
+          "ACCESS Model Interest Form"
+        ],
+        "full": [
+          "Visit the dedicated webpage",
+          ". The 10-year model offers rolling start dates. Visit the",
+          "participating organizations webpage",
+          "New tracks for heart failure, chronic obstructive pulmonary disease (COPD), substance use disorder, tobacco cessation, and chronic musculoskeletal (MSK) pain (follow-on period) start April 1, 2027. Complete the",
+          "ACCESS Model Interest Form",
+          "to receive updates. Current participants and applicants will not need to reapply to participate in the new tracks.",
+          "Model Payment Amounts and Performance Targets (PDF)",
+          "Request for Applications",
+          "ACCESS OAP Billing Guidelines",
+          "ACCESS Care Update Template",
+          "ACCESS Beneficiary Notices Reference",
+          "11/30/2026 08:09 AM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [
+        {
+          "title": "ACCESS Technical Guide (PDF)",
+          "url": "https://www.cms.gov/priorities/innovation/files/access-technical-guide.pdf",
+          "type": "document"
+        }
+      ],
+      "removed": [
+        {
+          "title": "Model Payment Amounts and Performance Targets (PDF)",
+          "url": "https://www.cms.gov/priorities/innovation/files/access-payments-amts-perf-targets.pdf",
+          "type": "document"
+        },
+        {
+          "title": "ACCESS OAP Billing Guidelines",
+          "url": "https://www.cms.gov/priorities/innovation/files/access-oap-billing-guidelines.pdf",
+          "type": "document"
+        },
+        {
+          "title": "ACCESS Care Update Template",
+          "url": "https://www.cms.gov/priorities/innovation/files/access-care-update-template.pdf",
+          "type": "document"
+        },
+        {
+          "title": "ACCESS Beneficiary Notices Reference",
+          "url": "https://www.cms.gov/priorities/innovation/files/access-bene-notices-reference.pdf",
+          "type": "announcement"
+        }
+      ],
+      "total_current": 11
+    }
+  },
+  {
     "model": "TEAM",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/team-model",
     "detected_at": "2026-12-16T19:44:57.800922+00:00",
