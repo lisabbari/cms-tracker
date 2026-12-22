@@ -1,5 +1,87 @@
 [
   {
+    "model": "LEAD",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/lead",
+    "detected_at": "2026-12-22T18:38:11.274339+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 27,
+        "preview": [
+          "Model Updates",
+          "On December 22, 2026, CMS announced a new kidney disease-focused track (K-LEAD), expanded access to dental services, and a broadened Substance Access Beneficiary Engagement Incentive (BEI).",
+          "Both the model\u2019s K-LEAD and Traditional ACO tracks will accept applications for a January 1, 2028, cohort with applications opening in Spring 2027.",
+          "The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in January 2028.",
+          "More information is available in the Model Details section below and on the"
+        ],
+        "full": [
+          "Model Updates",
+          "On December 22, 2026, CMS announced a new kidney disease-focused track (K-LEAD), expanded access to dental services, and a broadened Substance Access Beneficiary Engagement Incentive (BEI).",
+          "Both the model\u2019s K-LEAD and Traditional ACO tracks will accept applications for a January 1, 2028, cohort with applications opening in Spring 2027.",
+          "The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in January 2028.",
+          "More information is available in the Model Details section below and on the",
+          "K-LEAD",
+          "and",
+          "Substance Access BEI",
+          "webpages. To stay informed about the timing of the second cohort, including Request for Application release and due date, please join the",
+          "model listserv",
+          ".",
+          "to appeal to a broader mix of health care providers, including those serving specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period \u2014 the longest CMS has ever tested \u2014 LEAD offers a predictable window without rebasing and a pathway toward sustainable long-term benchmarks and savings. LEAD also will focus on better serving coordinated care for high-needs patients, such as those dually eligible for Medicare and Medicaid, and those who are homebound or home limited.",
+          "Expanded access to dental services:",
+          "Beginning in January 2028, ACOs participating in the Global Risk Sharing option will be permitted to bear the cost of medically necessary dental services like oral examinations, dental cleanings, diagnostic imaging, and other related services that are inextricably linked to care for people with certain chronic conditions.",
+          "Substance Access Beneficiary Engagement Incentive (BEI):",
+          "Under the existing Substance Access BEI, model participants have the option of consulting with their patients about the possible use of eligible hemp products. From January 1 through May 31, 2027, approved LEAD ACOs may furnish only eligible hemp products under the revised federal definition effective December 11, 2026. Beginning on June 1, 2027, the BEI will be broadened to include eligible cannabis products, inclusive of state licensed medical marijuana products compliant with the Controlled Substances Act, following the Drug Enforcement Administration (DEA) issued final order (91 Fed. Reg. 22714). Before furnishing eligible cannabis product, a LEAD ACO must elect the expanded BEI and receive written CMS authorization for a new or revised Implementation Plan. The implementation of this BEI and any related dispensing would be funded entirely at the participant\u2019s expense; CMS would not cover the cost of such products and is implementing strict program integrity safeguards to ensure that these incentives do not result in program or patient abuse. The\u202fSubstance Access\u202fBEI is only available to participants in states where the eligible cannabis products are considered legal. More information is available on the",
+          "Substance Access BEI webpage",
+          ".",
+          "Kidney Disease Track (K-LEAD)",
+          "K-LEAD builds on earlier kidney disease-focused models, including the",
+          "Kidney Care Choices Model",
+          "and the",
+          "Comprehensive ESRD Care Model",
+          ". It provides nephrologists (kidney doctors) and other kidney care health care providers and practices an opportunity to come together as kidney contracting entities (KCEs) to take accountability for their patients with moderate to severe chronic kidney disease (CKD) and offer coordinated and seamless treatment and care, along with patient education. This model track bases its benchmarks on LEAD\u2019s; however, it does not include claims-reductions and associated capitations. K-LEAD will begin in January 2028. More information is available on the",
+          "K-LEAD webpage",
+          "K-LEAD Track webpage",
+          "12/22/2026 10:42 AM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 11,
+        "preview": [
+          "to appeal to a broader mix of health care providers, including those with specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period \u2014 the longest CMS has ever tested \u2014 LEAD offers a predictable window without rebasing and a pathway toward sustainable long-term benchmarks and savings. LEAD also will focus on better serving coordinated care for high-needs patients, such as those dually eligible for Medicare and Medicaid, and those who are homebound or home limited.",
+          "Substance Access Beneficiary Engagement Incentive (BEI)",
+          "The Substance Access BEI will give model participants the option of consulting with their patients about the possible use of eligible hemp products. The implementation of this BEI and any related dispensing would be funded entirely at the participant\u2019s expense; CMS would not cover the cost of such products. Further, CMS will have strict program integrity safeguards to ensure that these incentives do not result in program or patient abuse.",
+          "The\u202fSubstance Access\u202fBEI is only available to participants in states where the eligible hemp products are considered legal.",
+          "The Substance Access BEI is also being made available to participants in the"
+        ],
+        "full": [
+          "to appeal to a broader mix of health care providers, including those with specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period \u2014 the longest CMS has ever tested \u2014 LEAD offers a predictable window without rebasing and a pathway toward sustainable long-term benchmarks and savings. LEAD also will focus on better serving coordinated care for high-needs patients, such as those dually eligible for Medicare and Medicaid, and those who are homebound or home limited.",
+          "Substance Access Beneficiary Engagement Incentive (BEI)",
+          "The Substance Access BEI will give model participants the option of consulting with their patients about the possible use of eligible hemp products. The implementation of this BEI and any related dispensing would be funded entirely at the participant\u2019s expense; CMS would not cover the cost of such products. Further, CMS will have strict program integrity safeguards to ensure that these incentives do not result in program or patient abuse.",
+          "The\u202fSubstance Access\u202fBEI is only available to participants in states where the eligible hemp products are considered legal.",
+          "The Substance Access BEI is also being made available to participants in the",
+          "ACO REACH Model",
+          "in PY 2026 and the",
+          "Enhancing Oncology Model",
+          "starting in performance period 6. More information is available in the",
+          "Substance Access BEI Frequently Asked Questions",
+          "12/18/2026 03:46 PM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [],
+      "removed": [
+        {
+          "title": "Substance Access BEI Frequently Asked Questions",
+          "url": "https://www.cms.gov/priorities/innovation/substance-access-beneficiary-engagement-incentive",
+          "type": "faq"
+        }
+      ],
+      "total_current": 25
+    }
+  },
+  {
     "model": "ASM",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/asm",
     "detected_at": "2026-12-21T20:41:33.334623+00:00",
