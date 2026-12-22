@@ -56,6 +56,10 @@ MODELS = {
         "url": "https://www.cms.gov/priorities/innovation/innovation-models/aco-reach",
         "description": "ACO REACH Model",
     },
+    "ADVaNCE MA": {
+        "url": "https://www.cms.gov/priorities/innovation/innovation-models/advance-ma",
+        "description": "ADVaNCE MA Model",
+    },
 }
 
 # Resource type classification patterns
