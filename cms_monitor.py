@@ -734,7 +734,7 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
                     expand_html = ""
                     if remaining_lines:
                         full_items = "".join(
-                            f'<li>{escape_html(line[:300])}</li>' for line in remaining_lines
+                            f'<li>{escape_html(line)}</li>' for line in remaining_lines
                         )
                         expand_html = f"""
                         <details class="full-diff">
