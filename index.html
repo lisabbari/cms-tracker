@@ -44,6 +44,7 @@ body {
 .summary-stat.has-changes .stat-value { color: #c53030; }
 .summary-stat.all-clear .stat-value { color: #276749; }
 .summary-stat.has-new-resources .stat-value { color: #d69e2e; }
+.summary-stat.has-retractions .stat-value { color: #c05621; }
 
 .model-card {
     background: white;
@@ -78,6 +79,34 @@ body {
 .status-badge.new { background: #fefcbf; color: #975a16; }
 .status-badge.unchanged { background: #c6f6d5; color: #276749; }
 .status-badge.error { background: #feebc8; color: #9c4221; }
+.status-badge.retracted { background: #fefcbf; color: #c05621; border: 2px solid #ed8936; }
+
+.model-card.retracted { border-left-color: #ed8936; background: #fffaf0; }
+
+.retraction-alert {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #fffaf0;
+    border: 2px solid #ed8936;
+    font-size: 13px;
+}
+.retraction-alert strong {
+    color: #c05621;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+}
+.retraction-alert p {
+    color: #744210;
+    margin: 4px 0;
+}
+.retraction-alert a { color: #c05621; font-weight: 600; }
+.retraction-alert .change-preview {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #744210;
+}
 
 /* Resource alerts */
 .resource-alert {
@@ -239,6 +268,11 @@ body {
 .timeline-entry.has-resource-change {
     border-left: 3px solid #d69e2e;
 }
+.timeline-entry.has-retraction {
+    border-left: 3px solid #ed8936;
+    background: #fffaf0;
+    font-weight: 500;
+}
 .timeline-date { color: #999; white-space: nowrap; min-width: 85px; }
 .timeline-ago { color: #b0b0b0; font-size: 12px; white-space: nowrap; min-width: 80px; }
 .timeline-model { font-weight: 600; min-width: 160px; }
@@ -261,12 +295,12 @@ body {
 <div class="header">
     <h1>CMS Innovation Model Monitor</h1>
     <div class="subtitle">Tracking changes to CMMI model pages, resources, and news</div>
-    <div class="timestamp">Last checked: December 22, 2026 at 02:58 AM</div>
+    <div class="timestamp">Last checked: December 22, 2026 at 10:57 AM</div>
 </div>
 
 <div class="summary-bar">
     <div class="summary-stat">
-        <div class="stat-value">8</div>
+        <div class="stat-value">9</div>
         <div class="stat-label">Models Tracked</div>
     </div>
     <div class="summary-stat has-changes">
@@ -277,12 +311,16 @@ body {
         <div class="stat-value">4</div>
         <div class="stat-label">New Resources (7 days)</div>
     </div>
+    <div class="summary-stat ">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Retractions (7 days)</div>
+    </div>
     <div class="summary-stat">
-        <div class="stat-value">154</div>
+        <div class="stat-value">158</div>
         <div class="stat-label">Total Resources</div>
     </div>
     <div class="summary-stat">
-        <div class="stat-value">40</div>
+        <div class="stat-value">45</div>
         <div class="stat-label">News Items</div>
     </div>
 </div>
@@ -381,7 +419,7 @@ body {
             </div>
         </div>
     </div>
-            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOZUlHMFcxZmFqUUVJaGRPczZOclV5OWxHZ3NoN1VYTjJqYzRGZ1RDb3FDX09zWFVEWjBHZVpBS1EyUk1oSWdWZGdxajlnVGNpZnBqbTBiVU43c09sS09FM1N2U2J3WWR3WU1Zckk5U2NtZ2dEbF9MYWpaejJ3SDZnVzFBUXI5N1Z5a2ZCUVBMSlhDNHVYWi0zX016VWtMVU5DRDRVX0NjTXhWeHhrWUhxbjJmZVQyc3Itd3NQTkE1NlBXYWNVdHRXdVp4aw?oc=5" target="_blank">CMS staff outline ACCESS model's rules for ACOs, health system clinicians and pharmacies - Chief Hea</a> <span class="news-source">Chief Healthcare Executive</span> <span class="news-date">Fri, 11 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQlRnSlJyUi1tQ2xUck4zQ0NvcEdoVWh1dlc1dl9HUUFCRDd6SkZSaUFhX1NXWkRQV1lsTmNsUnVtM1cyZ1ppTFhEbHJsVjBEVkpkYVl3U2tFa1NsMzJLdGVINjFQakY5VVZtOS1oV0tVWV9DWEtuMzEwYTBCa0t5OVY5MXcxRnQw?oc=5" target="_blank">Oura, Counsel Health join CMS ACCESS model to test whether wearables and AI can improve chronic care</a> <span class="news-source">Fierce Healthcare</span> <span class="news-date">Thu, 17 Sep 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPX1NvLVJvVVU2X05wTVZKZ2hDVTZlU3ZEX2NjNGdMM2JTTUZESDdlQTVMMmJrRTlSUHYybHEyeFB6bkJpbE1Od21kQnJEMG1hOTZBb1RPSkh1bkVidG9IOTdKdVFUeDZaRlJiQXE2dVFseG9lWkRidUxZR242S2RXQnBvbXY5TDNIUjJzT0RuOVg4QWxU?oc=5" target="_blank">CMS Adds New Chronic Condition Options to ACCESS Model - Hospice News</a> <span class="news-source">Hospice News</span> <span class="news-date">Wed, 23 Sep 2026</span></li></ul></div>
+            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdm0wY1I3d0IyR1UycEIxeGZZcWtaaDdrWDZpUEVXYVlWbHhSeHF2N20zRUNkU1pkTUE2NmtuV0p3TWtnUWl6cHJOOVM4elIwckZkQ0U2OWJiWklTTDVRbDFldTNDdkRKcjV3QmpQRWxHcFJEdllxbEpwdEhIdTJROVdCVVJCSWxWbnpSQW4xUVk3Y3R6RGs1a1dESTdZSjZiUWVKcVZudnppOUE2dDdWTkpKRnk2UmlPWGdxYVlVdEE5Zw?oc=5" target="_blank">CMS ACCESS Model launches in July: What doctors should know - American Medical Association | AMA</a> <span class="news-source">American Medical Association | AMA</span> <span class="news-date">Mon, 06 Jul 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOZUlHMFcxZmFqUUVJaGRPczZOclV5OWxHZ3NoN1VYTjJqYzRGZ1RDb3FDX09zWFVEWjBHZVpBS1EyUk1oSWdWZGdxajlnVGNpZnBqbTBiVU43c09sS09FM1N2U2J3WWR3WU1Zckk5U2NtZ2dEbF9MYWpaejJ3SDZnVzFBUXI5N1Z5a2ZCUVBMSlhDNHVYWi0zX016VWtMVU5DRDRVX0NjTXhWeHhrWUhxbjJmZVQyc3Itd3NQTkE1NlBXYWNVdHRXdVp4aw?oc=5" target="_blank">CMS staff outline ACCESS model's rules for ACOs, health system clinicians and pharmacies - Chief Hea</a> <span class="news-source">Chief Healthcare Executive</span> <span class="news-date">Fri, 11 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQlRnSlJyUi1tQ2xUck4zQ0NvcEdoVWh1dlc1dl9HUUFCRDd6SkZSaUFhX1NXWkRQV1lsTmNsUnVtM1cyZ1ppTFhEbHJsVjBEVkpkYVl3U2tFa1NsMzJLdGVINjFQakY5VVZtOS1oV0tVWV9DWEtuMzEwYTBCa0t5OVY5MXcxRnQw?oc=5" target="_blank">Oura, Counsel Health join CMS ACCESS model to test whether wearables and AI can improve chronic care</a> <span class="news-source">Fierce Healthcare</span> <span class="news-date">Thu, 17 Sep 2026</span></li></ul></div>
         </div>
         
         <div class="model-card changed">
@@ -391,12 +429,12 @@ body {
                     <p class="description">ASM (Ambulatory Specialty Model)</p>
                 </div>
                 <div class="status-badge changed">
-                    🔴 Changed 6h ago
+                    🔴 Changed 14h ago
                 </div>
             </div>
             
                     <div class="resource-alert added">
-                        <strong>New Resources (2026-12-21, 6h ago)</strong>
+                        <strong>New Resources (2026-12-21, 14h ago)</strong>
                         <ul><li><a href="https://www.cms.gov/priorities/innovation/files/asm-mri-lum-spine-lbp.pdf" target="_blank">ASM Model MRI Lumbar Spine for Lower Back Pain Measure Specification</a> <span class="resource-type-inline">Document</span></li></ul>
                     </div>
                     <div class="change-detail">
@@ -595,7 +633,7 @@ body {
                         
                         <details class="full-diff">
                             <summary>Show all 27 lines</summary>
-                            <ul class="change-preview full-diff-content"><li>The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in Janu</li><li>More information is available in the Model Details section below and on the</li><li>K-LEAD</li><li>and</li><li>Substance Access BEI</li><li>webpages. To stay informed about the timing of the second cohort, including Request for Application release and due date, please join the</li><li>model listserv</li><li>.</li><li>to appeal to a broader mix of health care providers, including those serving specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period — the longest CMS has ever tested — LEAD offers a predictable window without re</li><li>Expanded access to dental services:</li><li>Beginning in January 2028, ACOs participating in the Global Risk Sharing option will be permitted to bear the cost of medically necessary dental services like oral examinations, dental cleanings, diagnostic imaging, and other related services that are inextricably linked to care for people with cert</li><li>Substance Access Beneficiary Engagement Incentive (BEI):</li><li>Under the existing Substance Access BEI, model participants have the option of consulting with their patients about the possible use of eligible hemp products. From January 1 through May 31, 2027, approved LEAD ACOs may furnish only eligible hemp products under the revised federal definition effecti</li><li>Substance Access BEI webpage</li><li>.</li><li>Kidney Disease Track (K-LEAD)</li><li>K-LEAD builds on earlier kidney disease-focused models, including the</li><li>Kidney Care Choices Model</li><li>and the</li><li>Comprehensive ESRD Care Model</li><li>. It provides nephrologists (kidney doctors) and other kidney care health care providers and practices an opportunity to come together as kidney contracting entities (KCEs) to take accountability for their patients with moderate to severe chronic kidney disease (CKD) and offer coordinated and seamle</li><li>K-LEAD webpage</li><li>K-LEAD Track webpage</li><li>12/18/2026 12:16 PM</li></ul>
+                            <ul class="change-preview full-diff-content"><li>The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in January 2028.</li><li>More information is available in the Model Details section below and on the</li><li>K-LEAD</li><li>and</li><li>Substance Access BEI</li><li>webpages. To stay informed about the timing of the second cohort, including Request for Application release and due date, please join the</li><li>model listserv</li><li>.</li><li>to appeal to a broader mix of health care providers, including those serving specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period — the longest CMS has ever tested — LEAD offers a predictable window without rebasing and a pathway toward sustainable long-term benchmarks and savings. LEAD also will focus on better serving coordinated care for high-needs patients, such as those dually eligible for Medicare and Medicaid, and those who are homebound or home limited.</li><li>Expanded access to dental services:</li><li>Beginning in January 2028, ACOs participating in the Global Risk Sharing option will be permitted to bear the cost of medically necessary dental services like oral examinations, dental cleanings, diagnostic imaging, and other related services that are inextricably linked to care for people with certain chronic conditions.</li><li>Substance Access Beneficiary Engagement Incentive (BEI):</li><li>Under the existing Substance Access BEI, model participants have the option of consulting with their patients about the possible use of eligible hemp products. From January 1 through May 31, 2027, approved LEAD ACOs may furnish only eligible hemp products under the revised federal definition effective December 11, 2026. Beginning on June 1, 2027, the BEI will be broadened to include eligible cannabis products, inclusive of state licensed medical marijuana products compliant with the Controlled Substances Act, following the Drug Enforcement Administration (DEA) issued final order (91 Fed. Reg. 22714). Before furnishing eligible cannabis product, a LEAD ACO must elect the expanded BEI and receive written CMS authorization for a new or revised Implementation Plan. The implementation of this BEI and any related dispensing would be funded entirely at the participant’s expense; CMS would not cover the cost of such products and is implementing strict program integrity safeguards to ensure that these incentives do not result in program or patient abuse. The Substance Access BEI is only available to participants in states where the eligible cannabis products are considered legal. More information is available on the</li><li>Substance Access BEI webpage</li><li>.</li><li>Kidney Disease Track (K-LEAD)</li><li>K-LEAD builds on earlier kidney disease-focused models, including the</li><li>Kidney Care Choices Model</li><li>and the</li><li>Comprehensive ESRD Care Model</li><li>. It provides nephrologists (kidney doctors) and other kidney care health care providers and practices an opportunity to come together as kidney contracting entities (KCEs) to take accountability for their patients with moderate to severe chronic kidney disease (CKD) and offer coordinated and seamless treatment and care, along with patient education. This model track bases its benchmarks on LEAD’s; however, it does not include claims-reductions and associated capitations. K-LEAD will begin in January 2028. More information is available on the</li><li>K-LEAD webpage</li><li>K-LEAD Track webpage</li><li>12/18/2026 12:16 PM</li></ul>
                         </details>
                     </div>
                     
@@ -611,7 +649,7 @@ body {
                         
                         <details class="full-diff">
                             <summary>Show all 27 lines</summary>
-                            <ul class="change-preview full-diff-content"><li>The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in Janu</li><li>More information is available in the Model Details section below and on the</li><li>K-LEAD</li><li>and</li><li>Substance Access BEI</li><li>webpages. To stay informed about the timing of the second cohort, including Request for Application release and due date, please join the</li><li>model listserv</li><li>.</li><li>to appeal to a broader mix of health care providers, including those serving specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period — the longest CMS has ever tested — LEAD offers a predictable window without re</li><li>Expanded access to dental services:</li><li>Beginning in January 2028, ACOs participating in the Global Risk Sharing option will be permitted to bear the cost of medically necessary dental services like oral examinations, dental cleanings, diagnostic imaging, and other related services that are inextricably linked to care for people with cert</li><li>Substance Access Beneficiary Engagement Incentive (BEI):</li><li>Under the existing Substance Access BEI, model participants have the option of consulting with their patients about the possible use of eligible hemp products. From January 1 through May 31, 2027, approved LEAD ACOs may furnish only eligible hemp products under the revised federal definition effecti</li><li>Substance Access BEI webpage</li><li>.</li><li>Kidney Disease Track (K-LEAD)</li><li>K-LEAD builds on earlier kidney disease-focused models, including the</li><li>Kidney Care Choices Model</li><li>and the</li><li>Comprehensive ESRD Care Model</li><li>. It provides nephrologists (kidney doctors) and other kidney care health care providers and practices an opportunity to come together as kidney contracting entities (KCEs) to take accountability for their patients with moderate to severe chronic kidney disease (CKD) and offer coordinated and seamle</li><li>K-LEAD webpage</li><li>K-LEAD Track webpage</li><li>12/18/2026 12:16 PM</li></ul>
+                            <ul class="change-preview full-diff-content"><li>The Substance Access BEI for LEAD ACOs begins January 1, 2027, with eligible hemp products only, subject to the revised federal hemp definition effective December 11, 2026. The eligible cannabis product expansion for LEAD ACOs will go into effect on June 1, 2027. All other updates will begin in January 2028.</li><li>More information is available in the Model Details section below and on the</li><li>K-LEAD</li><li>and</li><li>Substance Access BEI</li><li>webpages. To stay informed about the timing of the second cohort, including Request for Application release and due date, please join the</li><li>model listserv</li><li>.</li><li>to appeal to a broader mix of health care providers, including those serving specialized patient populations and those new to ACOs, such as smaller, independent or rural-based practices. With a 10-year performance period — the longest CMS has ever tested — LEAD offers a predictable window without rebasing and a pathway toward sustainable long-term benchmarks and savings. LEAD also will focus on better serving coordinated care for high-needs patients, such as those dually eligible for Medicare and Medicaid, and those who are homebound or home limited.</li><li>Expanded access to dental services:</li><li>Beginning in January 2028, ACOs participating in the Global Risk Sharing option will be permitted to bear the cost of medically necessary dental services like oral examinations, dental cleanings, diagnostic imaging, and other related services that are inextricably linked to care for people with certain chronic conditions.</li><li>Substance Access Beneficiary Engagement Incentive (BEI):</li><li>Under the existing Substance Access BEI, model participants have the option of consulting with their patients about the possible use of eligible hemp products. From January 1 through May 31, 2027, approved LEAD ACOs may furnish only eligible hemp products under the revised federal definition effective December 11, 2026. Beginning on June 1, 2027, the BEI will be broadened to include eligible cannabis products, inclusive of state licensed medical marijuana products compliant with the Controlled Substances Act, following the Drug Enforcement Administration (DEA) issued final order (91 Fed. Reg. 22714). Before furnishing eligible cannabis product, a LEAD ACO must elect the expanded BEI and receive written CMS authorization for a new or revised Implementation Plan. The implementation of this BEI and any related dispensing would be funded entirely at the participant’s expense; CMS would not cover the cost of such products and is implementing strict program integrity safeguards to ensure that these incentives do not result in program or patient abuse. The Substance Access BEI is only available to participants in states where the eligible cannabis products are considered legal. More information is available on the</li><li>Substance Access BEI webpage</li><li>.</li><li>Kidney Disease Track (K-LEAD)</li><li>K-LEAD builds on earlier kidney disease-focused models, including the</li><li>Kidney Care Choices Model</li><li>and the</li><li>Comprehensive ESRD Care Model</li><li>. It provides nephrologists (kidney doctors) and other kidney care health care providers and practices an opportunity to come together as kidney contracting entities (KCEs) to take accountability for their patients with moderate to severe chronic kidney disease (CKD) and offer coordinated and seamless treatment and care, along with patient education. This model track bases its benchmarks on LEAD’s; however, it does not include claims-reductions and associated capitations. K-LEAD will begin in January 2028. More information is available on the</li><li>K-LEAD webpage</li><li>K-LEAD Track webpage</li><li>12/18/2026 12:16 PM</li></ul>
                         </details>
                     </div>
                     
@@ -829,7 +867,7 @@ body {
             </div>
         </div>
     </div>
-            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcGZrN2xDQ05TQjdHVTV3WFlLZXlHaDBUQVV3QmM2LW5xaDJtd09MTkhHc2M1TVlHOGY4YzM2Rkl1ajYxYVQ4RUZwV1g1eTF4UlpGVklDQkdTWDVJMERJczRMZktMZkwtb1FYemVJcVhpeDZsTm9NQXZ1VEdXeWM5eE81dzNwaWZUaGxaZ1ZqdG5TVUpOVUs0UW83ZTJuYlJ5OXJTTTQyUzRhQ1hYZDVaandxck1EV3dQY3Yxb2xuZXZuMDkwWk1LVHVPR0prcTNJaXMxZzlhVExrTG0yM3c?oc=5" target="_blank">Strategic Innovation Group (SIG) beats out 26 to win $15M CMS Enterprise Privacy Policy Engine (EPPE</a> <span class="news-source">OrangeSlices AI</span> <span class="news-date">Wed, 09 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmpmamRyUDAwSFNLNWxZN2treTNCUDBfcUpSNlo0UU5FeEVnN0hUU09qYlFCbTR1OThxS1MtWjJDc0t1cGdHdW0xSzJvNUVhTml3VVhHRU05XzcxMWUzbXhYUHpuamZHYWFwaUVXdkZxcHltelBKdWo5UVk5UGFiVmdSWkJRNjZhS0IyYzlTZ0JkclVBVkZlMWd4bUdpTURTQ0tFY1V0ZVhsU1lCSkQxTjhsWURNYTA?oc=5" target="_blank">Delays, tech failures abound in CMS' WISeR AI prior auth pilot, documents show - Fierce Healthcare</a> <span class="news-source">Fierce Healthcare</span> <span class="news-date">Tue, 15 Sep 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQanQ5T29fSlRyUXlNS0ZhUlVReEdLbVBfLWQ3U1poQ0ZoY1AzWVhDZHVCUW9hS3lwXzl3UFRSYUI1ZzF0TmFGN0tUbVFhV2liRWYxbndmclJINnRabUtpUmNDN2Vwdi1WSWk4a2lCbWhXSTVMbjVaMG1ZYVRUbzJjeDFtVEhHZjhaWWNSSHQ5bmdVQUxKTXREUUp4dElFWTU3NlZCaXlRdklKZw?oc=5" target="_blank">Inside CMS's push to rebalance Medicare payments toward primary care - Medical Economics</a> <span class="news-source">Medical Economics</span> <span class="news-date">Mon, 20 Jul 2026</span></li></ul></div>
+            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxQZVJEYUR3clU4U1FjdFNPdHpQTVNBR3FnLTRXTFNmVm11RnNKdk5VdUlvbmVBbUt4R2RGa0E0bFdyWUFpVGJNMV9IZC1pTkZhaS0waV9rTjlZcHBnakFDM1dLTWNYWVRLUmc2dm1TY2NCclI5TG1kTzZ5cEhpY05icnBKbWFDOENvbjh5SFJOTGpqVXIyOUhTNklNM2txOXRyMVFsUVhtR3hwRlU5Y3dDQWNIbTc2NDA?oc=5" target="_blank">CMMI Opens Applications for New ACCESS Model Tracks: January 31 Deadline for April 2027 Start - Lead</a> <span class="news-source">LeadingAge</span> <span class="news-date">Fri, 18 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxQWWl5N25objhhTGVucEpOdVJ0cXVwX1NQVkNWM29xc1hGZGZBZ3dCRzI0TGV6TUVNWWpMYkQ1S2xULURHemNJUHZSOHQ2d1JrU3poenpnQXVuZk8yXzJGbEFKUXhmcDRVeFN2MzkwNzZtQzNVbHJ3UVE4RWljc3lwOG1oTVY4VGJHZjFIb2lPaHV5bXJiTEpBc2ZJODZjeWVTTG9hTmY3Z2wyRV9HcVhmYzlkRkh6QjluOHAxU05NR3ZXLTdMVjVfZ1FVQmJqNFNaOEJSLUFMQnN5dTV5aHpIOWNlWXBLYkZQakVJaHlfMHpxcVhocVByUEJLRQ?oc=5" target="_blank">An Incubator for the Next Generation of Medicare Advantage: CMMI’s First-Ever Mandatory Model and a </a> <span class="news-source">Paragon Health Institute</span> <span class="news-date">Tue, 24 Nov 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxQTGRJd243YzQ0UERoS09DWmp2TDVVOWhZZENXRkdZYkxmVzk5LW1LN1ZfdmpzeDY5NnNnSkczMnE0MW9STmtJZUg5ZjQybnJEWkY4Q0VDdDZhc25TQ1dSTUhoWWlYb3lZeU1vaXFpcEFMZnVsZGNUQ0ZMNW1ydXNCZ3B2ODhUYUliNEdOMEl4M2RIWjA5N3VsWmtxRUNTV1hENHVBRTVtdDMxWkQ2NVc1RmN3T3Rkc1U?oc=5" target="_blank">CMS forecast details upcoming competition for $100M+ CMMI Technology Solutions (CTS) 2 contract - Or</a> <span class="news-source">OrangeSlices AI</span> <span class="news-date">Wed, 02 Dec 2026</span></li></ul></div>
         </div>
         
         <div class="model-card changed">
@@ -1057,7 +1095,7 @@ body {
             </div>
         </div>
     </div>
-            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxNa0RVVFF2R3A3R2trclNydkd0ZUtybUJGNzZkRmZScG54bU1kZHJfRm92RlhTME1tQ25Qc09qRGRpMmRWTHBVRFdPVEV4TTNKdVBRanprOXB4Wm94QzNxSFoxY1h1MWI4N2VBTXNJQkNrUzRMck5EQk9SNk1jejljNnpMMlF1eE50WVB2amFTTlRZMzJSQnVQY0NYZklXbmhCQXBRWnlyMVpLWTJuZ3YySmpjNm83Szd2YlBEc3pIU0lidGpXMXZoUlA3NVUyRFdGeVVrWXBuNDlvd1RRYlpSRTVscFpneEZMdEJkMjRB?oc=5" target="_blank">Stakeholders Applaud CMS’ Proposed Changes to MSSP - HCI Innovation Group</a> <span class="news-source">HCI Innovation Group</span> <span class="news-date">Wed, 15 Jul 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxNMU1qWUE5T1FXaXhieDEzNlREZnJkTF9wQmFzR2g2ZTZhWHZQX2F6NGhBNEdXbHFlcnRVTGdFd2lKdHBfQ2lScnhjNlhMbW4tc3FzZG9Kdm1Rbkx4dW9GU1pfRGlrckJhejVyT1J0OW1mU0hSZ3kwWWhraHRzMjR3N2ZOYUVoWDR1YnVJUy1wZktEa0VkcnE2ZlMtaHNwWUo2NDF3TVUwZDQwWGh2cDRONVZ0UFlCSHA4RURTcTlSSlYwR051NkRoMmpPZVZlUlctZmkzbEYxTXZoQ3ZiOUFRMHpqSmN1aDFBTlJqQ0pxWHlPR0d0bVE?oc=5" target="_blank">Medicare Shared Savings Program Accountable Care Organizations Performance Year 2025 Financial and Q</a> <span class="news-source">Florida Hospital News and Healthcare Report</span> <span class="news-date">Wed, 18 Nov 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiggJBVV95cUxNOW5nb3l5R013Q2lURVN5NC05YmFOWmhWMFp4Wm9wNDJIUUVUTmFZd3VWdUw0enpFMmRXaGlXX1dJaVdJLVluaDI0bHhwOWV5aXFnQjlfRXl3ZVJLSUV5R2ZXdUVhMGI3cEFwNTJmSXA0NnMzdWtJMllJTUpMeWFfOGdnWV9iM0VVNEg4QTVONzUzYU1CNWkzUXFNa1I2blBrSmI4bzllSVVWSFc1Znl3NDJyTDdQOWFnemFHNkJFbl9aOEE0RGtkTUdqUldQaS1JT0tvV3MzVWFlU3p6SXlVaXprM1FNSVJ0YXhkd002a0FNd1dOYzFYUGV0MHZBYktmbUE?oc=5" target="_blank">NeueHealth Delivers Top-Tier MSSP Results While Advancing Independent Primary Care Through Its ACO E</a> <span class="news-source">Business Wire</span> <span class="news-date">Wed, 16 Dec 2026</span></li></ul></div>
+            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxNa0RVVFF2R3A3R2trclNydkd0ZUtybUJGNzZkRmZScG54bU1kZHJfRm92RlhTME1tQ25Qc09qRGRpMmRWTHBVRFdPVEV4TTNKdVBRanprOXB4Wm94QzNxSFoxY1h1MWI4N2VBTXNJQkNrUzRMck5EQk9SNk1jejljNnpMMlF1eE50WVB2amFTTlRZMzJSQnVQY0NYZklXbmhCQXBRWnlyMVpLWTJuZ3YySmpjNm83Szd2YlBEc3pIU0lidGpXMXZoUlA3NVUyRFdGeVVrWXBuNDlvd1RRYlpSRTVscFpneEZMdEJkMjRB?oc=5" target="_blank">Stakeholders Applaud CMS’ Proposed Changes to MSSP - HCI Innovation Group</a> <span class="news-source">HCI Innovation Group</span> <span class="news-date">Wed, 15 Jul 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxNMU1qWUE5T1FXaXhieDEzNlREZnJkTF9wQmFzR2g2ZTZhWHZQX2F6NGhBNEdXbHFlcnRVTGdFd2lKdHBfQ2lScnhjNlhMbW4tc3FzZG9Kdm1Rbkx4dW9GU1pfRGlrckJhejVyT1J0OW1mU0hSZ3kwWWhraHRzMjR3N2ZOYUVoWDR1YnVJUy1wZktEa0VkcnE2ZlMtaHNwWUo2NDF3TVUwZDQwWGh2cDRONVZ0UFlCSHA4RURTcTlSSlYwR051NkRoMmpPZVZlUlctZmkzbEYxTXZoQ3ZiOUFRMHpqSmN1aDFBTlJqQ0pxWHlPR0d0bVE?oc=5" target="_blank">Medicare Shared Savings Program Accountable Care Organizations Performance Year 2025 Financial and Q</a> <span class="news-source">Florida Hospital News and Healthcare Report</span> <span class="news-date">Wed, 18 Nov 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPME9qQVB1V0VxTl9MTlZBTmF1VHJyRl9MakxJNGdCdFdCbm1IWHJmaWtjZkVIcDZHTHZfZ2k3SG5iazZEaG84MVJLUElZQ3NrZVY2U3FGeE8yNFZtdGRPQUhCSWJpbzNFakp1clZCTnExWEs5c3BpczV2bWJzeWd2UGtOZW5USDF6eFNsb3BjY0I0Tm05VUJBR2tIWmZxQWRVSEczbWhHM1FvQWNVRVRISjg1cw?oc=5" target="_blank">The RAND Corporation wins $15M CMS ACO Primary Care Flex Model Evaluation task on RMADA 2 - OrangeSl</a> <span class="news-source">OrangeSlices AI</span> <span class="news-date">Wed, 18 Mar 2026</span></li></ul></div>
         </div>
         
         <div class="model-card changed">
@@ -1228,12 +1266,48 @@ body {
             <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxOU2VtMGYxN1NXQlctWElfdVVmdUt0bDFidkk1a01ObnBsM1BzcHJwVWJhenBneGQxenBuNFBZTmlsVmFrcTlTa00zRVlMM3FKM1dfdnEzd1U5OFVMbkhiQUhRUzJQMEVYekJnb0ZfbHlxQWhOWk1VS2JvVTVQRnQ0X3dvV2I0b2dLekkta20tN2dXa2dLQlRlU2drTkMtTy11RWR0T2hQdlhpdEhMN2k5MVpUU2s3Umo1WWFacFVUdHJkS3FzVzk3b0diaENlTU1Qdkt1NTM2VQ?oc=5" target="_blank">Aligning your ACO Participation with Your Health System’s Strategic Priorities - Manatt, Phelps &amp; Ph</a> <span class="news-source">Manatt, Phelps &amp; Phillips, LLP</span> <span class="news-date">Mon, 01 Jun 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMirgJBVV95cUxQSDFvVXNiQlpVM1JYa2UwSVRGdkdCNWthUVpkR2xyTk13TTFZbzNEamszUlN2UWJsQS1vZGpYQVljMjEzTUNjd0dncXpUVEZUV25TY0JvVi1lUG82UlZZU05ub0pNZE5tZERpOXpqMUxZRUtfbDE1ellmTGpjdHd1OXdPbVhrMnZYd0FXbDh1SVhYNEYwWGNmNWJ0T2hJUGZBaWVlRXBsbFkxY1JRa1ZlTXBPdTZjbFl2UndTMXBKdkk0MGxBd1pyQnM3SkI4OUtiWWxrYU05dXFndXZKTGhtQ0Q1LW5DYXQxMksxcVhaWHZ5bmF1X3NJSGh6NnF5SC16MG9GSHk0S0JuNmkwU0xUUUkzN3hTNkFBNTRCaG9wZEg0bktLWjRpN3ZyVlFsZw?oc=5" target="_blank">LEAD vs. ACO REACH–What’s Changing And Why The LEAD Model Matters For ACOs And Participating Provide</a> <span class="news-source">Legal 500</span> <span class="news-date">Sat, 31 Oct 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNLUJlTUdtQmRHNWtxdks5VEhyaTdDdnVSQ0JIc2IwaUs0ZFBHTWJFTHd6LVJBM1dYYzNJdGVNbzZ4VWZnNkJpUkJOYTcwenBUZzgzRjFLaE05NHdyb3E3em9iT2E1U0o3NG1jLW56UldXVzZiRUoxb2lxRXNidXNJVjB0MG9QOFdYM09GZWlZQnZ0aE1ObEhqYjllT1N0eGsyQlMtMmh3?oc=5" target="_blank">ACO REACH participants generated nearly $1B in 2024 savings: CMS - Fierce Healthcare</a> <span class="news-source">Fierce Healthcare</span> <span class="news-date">Fri, 10 Jul 2026</span></li></ul></div>
         </div>
         
+        <div class="model-card new">
+            <div class="card-header">
+                <div>
+                    <h3><a href="https://www.cms.gov/priorities/innovation/innovation-models/advance-ma" target="_blank">ADVaNCE MA</a></h3>
+                    <p class="description">ADVaNCE MA (Aligning Data and Value to Nurture Competition and Efficiency in Medicare Advantage) Model</p>
+                </div>
+                <div class="status-badge new">
+                    🟡 First Scan (Baseline)
+                </div>
+            </div>
+            
+            
+    <div class="resources-section">
+        <h4>Resources & Documents (4)</h4>
+        <div class="resources-list">
+            <div class="resource-row">
+                <span class="resource-type-tag" style="background: #e53e3e15; color: #e53e3e; border: 1px solid #e53e3e40;">📄 Fact Sheet</span>
+                <a href="https://www.cms.gov/newsroom/fact-sheets/contract-year-2028-policy-technical-changes-medicare-advantage-program-medicare-prescription-drug" target="_blank">Fact Sheet</a>
+            </div>
+            <div class="resource-row">
+                <span class="resource-type-tag" style="background: #d69e2e15; color: #d69e2e; border: 1px solid #d69e2e40;">❓ FAQ</span>
+                <a href="https://www.cms.gov/priorities/innovation/advance-ma-model-state-medicaid-director-frequently-asked-questions" target="_blank">State Medicaid Directors FAQs</a>
+            </div>
+            <div class="resource-row">
+                <span class="resource-type-tag" style="background: #dd6b2015; color: #dd6b20; border: 1px solid #dd6b2040;">📢 Announcement</span>
+                <a href="https://www.federalregister.gov/d/2026-23960" target="_blank">Notice of Proposed Rulemaking</a>
+            </div>
+            <div class="resource-row">
+                <span class="resource-type-tag" style="background: #a0aec015; color: #a0aec0; border: 1px solid #a0aec040;">🔗 Resource</span>
+                <a href="https://public.govdelivery.com/accounts/USCMS/subscriber/new?topic_id=USCMS_617" target="_blank">CMS Innovation Center listserv</a>
+            </div>
+        </div>
+    </div>
+            <div class="news-section"><h4>Recent News</h4><ul><li><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTUswS0RKVVNGaWtrcE9iVTMtdVlpWlFhTjBxSDNBX3NVbVVqUVpGWkZDcGp0SHVqWUd5OEJ5cnVtVUotbXowOGZtaFotM3dWYkVCN1JMTklIejBJUmc3Yk53UERYMWFGVVR4VTlZUWJ2bWZYWXpmZkxHTDFoMWlGMkxDUS1Ob3Z4bkpGMUFoaUVwQndPWHpJdEdwcUVCNHpRYXRKcGxuZTdkcUF6eWQxWUMyTU5SeWpqU0FoLXh3aVJnTmc4dlR1dTYtOUNYM3M3TUE?oc=5" target="_blank">Unpacking CMS’s ADVaNCE MA Model: Could Inferred Risk Adjustment Improve Medicare Advantage Payments</a> <span class="news-source">Medicare Policy Initiative</span> <span class="news-date">Wed, 02 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSVhMRklvaXQ5U3ZpbnRtaTBZbVh1clZ0SXF0NHdBcjgzQmgwY0wwdG1IXzV1emF2S29OWGhONDJQc2JCSmVVUEU4TmotQ18xYlgtLXZrMlljeXNNSlE0OE9mSUV0MUxoQzNrVEFYNXdwenlySFFhZzJ3ZVJub2VFR2pfYVM3OWN4M0FPdmZrN3FnZWNyeXRqcS1RZmtlLUpEZGp3TnFjTEdNUEJDQXZZN3BuNUY5bFhwNmtDSVNZZVI5eWo2Z3kwTHlvY2U1eUx5ZkVSb1FqSHFVUQ?oc=5" target="_blank">CMS Releases 2017 Advance Notice And Draft Call Letter - Legal 500</a> <span class="news-source">Legal 500</span> <span class="news-date">Thu, 17 Dec 2026</span></li><li><a href="https://news.google.com/rss/articles/CBMi-AFBVV95cUxQYXpnZ0dDRENtNGgwR1JnbVBGZU9pQXU5TkExdTFuSlRQV3pZbE51R19xVjhTcGQ2OTZBbkpkQmtKby13R0FqRG9CWjdnYUwyVlhxM0RrLUVSUkRESWdSUWdhWlE5X2h5T0FydGpPTWM0c0hWdmFhYUFiNGtRWnVtenkyRFNNR0pKMS1PWWtWOEswWWt0VEM1eDBuSURqSWF0S1gwN2lMbkx1MHRPbEMwVzBWb2tjelZLZU1hMkVZN1FQZy00c1NTRC1YZTV6Vl9rWFNtb1k3NWtTNTZ0LWdyN09FV3N2Yk41VHJxcXBkT282aEg1bTVnTQ?oc=5" target="_blank">CMS Proposes Testing Mandatory Payment Model in Medicare Advantage - HCI Innovation Group</a> <span class="news-source">HCI Innovation Group</span> <span class="news-date">Mon, 23 Nov 2026</span></li></ul></div>
+        </div>
+        
 
 <h2 class="section-title">Change History</h2>
 
         <div class="timeline-entry has-resource-change">
             <span class="timeline-date">2026-12-21</span>
-            <span class="timeline-ago">6h ago</span>
+            <span class="timeline-ago">14h ago</span>
             <span class="timeline-model">ASM</span>
             <span class="timeline-summary">2 lines added, 1 lines removed, 1 new resource(s)</span>
         </div>
@@ -1289,7 +1363,7 @@ body {
         
         <div class="timeline-entry">
             <span class="timeline-date">2026-12-12</span>
-            <span class="timeline-ago">9 days ago</span>
+            <span class="timeline-ago">10 days ago</span>
             <span class="timeline-model">LEAD</span>
             <span class="timeline-summary">2 lines added, 2 lines removed</span>
         </div>
@@ -1317,7 +1391,7 @@ body {
         
         <div class="timeline-entry">
             <span class="timeline-date">2026-12-01</span>
-            <span class="timeline-ago">20 days ago</span>
+            <span class="timeline-ago">21 days ago</span>
             <span class="timeline-model">LEAD</span>
             <span class="timeline-summary">1 lines added, 1 lines removed</span>
         </div>
