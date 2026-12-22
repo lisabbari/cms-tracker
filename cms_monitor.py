@@ -347,6 +347,100 @@ def detect_resource_changes(old_resources: list[dict], new_resources: list[dict]
     }
 
 
+# ── Retraction Detection ─────────────────────────────────────────────────
+
+# Minimum number of removed lines (text) or resources to consider a removal
+# "substantial" enough to flag as a potential retraction.
+RETRACTION_MIN_TEXT_LINES = 5
+RETRACTION_WINDOW_HOURS = 72  # look back 72 hours for matching additions
+
+
+def detect_retractions(
+    model_key: str,
+    text_changes: list[dict],
+    resource_changes: dict,
+    change_log: list[dict],
+) -> list[dict]:
+    """Detect when substantial content that was recently added is now removed.
+
+    Returns a list of retraction alerts, each with a type ('text' or 'resource'),
+    a description, and the matched addition entry date."""
+    retractions = []
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=RETRACTION_WINDOW_HOURS)
+
+    # Gather recent additions for this model from the change log
+    recent_additions = []
+    for entry in change_log:
+        if entry["model"] != model_key:
+            continue
+        try:
+            detected = datetime.fromisoformat(entry["detected_at"])
+        except (ValueError, KeyError):
+            continue
+        if detected < cutoff:
+            break  # log is newest-first, so we can stop
+        recent_additions.append(entry)
+
+    if not recent_additions:
+        return retractions
+
+    # ── Resource retractions ──
+    removed_resources = resource_changes.get("removed", [])
+    if removed_resources:
+        removed_urls = {r["url"] for r in removed_resources}
+        for past_entry in recent_additions:
+            past_rc = past_entry.get("resource_changes", {})
+            past_added = past_rc.get("added", [])
+            matched = [r for r in past_added if r["url"] in removed_urls]
+            if matched:
+                added_date = past_entry["detected_at"][:10]
+                for r in matched:
+                    retractions.append({
+                        "retraction_type": "resource",
+                        "title": r.get("title", "Unknown"),
+                        "url": r.get("url", ""),
+                        "resource_type": r.get("type", "resource"),
+                        "added_date": added_date,
+                        "description": (
+                            f"Resource \"{r.get('title', 'Unknown')}\" was added "
+                            f"on {added_date} and has now been removed."
+                        ),
+                    })
+
+    # ── Text retractions ──
+    # Check if a substantial number of lines were removed that overlap with
+    # lines recently added.
+    removed_lines = []
+    for c in text_changes:
+        if c["type"] == "removed":
+            removed_lines.extend(c.get("full", c.get("preview", [])))
+
+    if len(removed_lines) >= RETRACTION_MIN_TEXT_LINES:
+        removed_set = set(removed_lines)
+        for past_entry in recent_additions:
+            for c in past_entry.get("changes", []):
+                if c["type"] != "added":
+                    continue
+                past_added_lines = c.get("full", c.get("preview", []))
+                overlap = removed_set.intersection(past_added_lines)
+                # If at least 40% of removed lines match recently-added lines
+                if len(overlap) >= max(RETRACTION_MIN_TEXT_LINES, len(removed_lines) * 0.4):
+                    added_date = past_entry["detected_at"][:10]
+                    retractions.append({
+                        "retraction_type": "text",
+                        "line_count": len(overlap),
+                        "added_date": added_date,
+                        "preview": list(overlap)[:5],
+                        "description": (
+                            f"{len(overlap)} lines of text added on {added_date} "
+                            f"have now been removed."
+                        ),
+                    })
+                    break  # one text retraction alert per run is enough
+
+    return retractions
+
+
 # ── Change Log ────────────────────────────────────────────────────────────
 
 def load_change_log() -> list[dict]:
@@ -361,7 +455,9 @@ def save_change_log(log: list[dict]):
         json.dump(log, f, indent=2)
 
 
-def add_to_change_log(model_key: str, changes: list[dict], resource_changes: dict | None = None):
+def add_to_change_log(model_key: str, changes: list[dict],
+                      resource_changes: dict | None = None,
+                      retractions: list[dict] | None = None):
     log = load_change_log()
     entry = {
         "model": model_key,
@@ -371,6 +467,8 @@ def add_to_change_log(model_key: str, changes: list[dict], resource_changes: dic
     }
     if resource_changes:
         entry["resource_changes"] = resource_changes
+    if retractions:
+        entry["retractions"] = retractions
     log.insert(0, entry)
     save_change_log(log[:200])
 
@@ -512,6 +610,7 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
     # Count models with recent changes (last 7 days) from the log
     models_with_recent_changes = set()
     recent_new_resource_count = 0
+    recent_retraction_count = 0
     for entry in change_log:
         try:
             detected = datetime.fromisoformat(entry["detected_at"])
@@ -519,6 +618,7 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
                 models_with_recent_changes.add(entry["model"])
                 rc = entry.get("resource_changes", {})
                 recent_new_resource_count += len(rc.get("added", []))
+                recent_retraction_count += len(entry.get("retractions", []))
         except (ValueError, KeyError):
             continue
 
@@ -529,6 +629,11 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
         recent_changes = get_recent_changes_for_model(model_key, change_log, days=7)
         has_recent = len(recent_changes) > 0
 
+        # Check for retractions in the 7-day window
+        has_retractions = any(
+            entry.get("retractions") for entry in recent_changes
+        )
+
         # Status is based on 7-day window, not just latest run
         if r["status"] == "error":
             status_class = "error"
@@ -538,6 +643,12 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
             status_class = "new"
             status_label = "First Scan (Baseline)"
             status_icon = "🟡"
+        elif has_retractions:
+            most_recent_ts = recent_changes[0]["detected_at"]
+            ago = days_ago_label(most_recent_ts)
+            status_class = "retracted"
+            status_label = f"Content Retracted {ago}"
+            status_icon = "🟠"
         elif has_recent:
             most_recent_ts = recent_changes[0]["detected_at"]
             ago = days_ago_label(most_recent_ts)
@@ -578,6 +689,35 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
                     <div class="resource-alert removed">
                         <strong>Resources Removed ({entry_date}, {entry_ago})</strong>
                         <ul>{removed_items}</ul>
+                    </div>"""
+
+                # Retraction alerts (content added recently, now removed)
+                entry_retractions = entry.get("retractions", [])
+                if entry_retractions:
+                    for ret in entry_retractions:
+                        if ret["retraction_type"] == "resource":
+                            rtype_label = RESOURCE_TYPE_LABELS.get(
+                                ret.get("resource_type", "resource"),
+                                ("Resource", "", "")
+                            )[0]
+                            ret_url = escape_html(ret.get("url", ""))
+                            ret_title = escape_html(ret.get("title", "Unknown")[:100])
+                            link_html = f'<a href="{ret_url}" target="_blank">{ret_title}</a>' if ret_url else ret_title
+                            recent_changes_html += f"""
+                    <div class="retraction-alert">
+                        <strong>⚠️ Content Retracted</strong>
+                        <p>{rtype_label} {link_html} was added on {ret['added_date']} and has been taken offline.</p>
+                    </div>"""
+                        elif ret["retraction_type"] == "text":
+                            preview_items = "".join(
+                                f'<li>{escape_html(line[:200])}</li>'
+                                for line in ret.get("preview", [])[:3]
+                            )
+                            recent_changes_html += f"""
+                    <div class="retraction-alert">
+                        <strong>⚠️ Text Content Retracted</strong>
+                        <p>{ret['line_count']} lines added on {ret['added_date']} have been removed.</p>
+                        <ul class="change-preview">{preview_items}</ul>
                     </div>"""
 
                 # Text changes
@@ -664,10 +804,19 @@ def generate_dashboard(results: list[dict], news: dict[str, list[dict]]):
             summary_parts.append(f'{len(rc["added"])} new resource(s)')
         if rc.get("removed"):
             summary_parts.append(f'{len(rc["removed"])} resource(s) removed')
+        entry_retractions = entry.get("retractions", [])
+        if entry_retractions:
+            summary_parts.append(f'{len(entry_retractions)} retraction(s)')
         summary = ", ".join(summary_parts) if summary_parts else "changes detected"
 
+        has_retractions = bool(entry_retractions)
         has_resources = bool(rc.get("added") or rc.get("removed"))
-        entry_class = "timeline-entry has-resource-change" if has_resources else "timeline-entry"
+        if has_retractions:
+            entry_class = "timeline-entry has-retraction"
+        elif has_resources:
+            entry_class = "timeline-entry has-resource-change"
+        else:
+            entry_class = "timeline-entry"
         timeline_html += f"""
         <div class="{entry_class}">
             <span class="timeline-date">{ts}</span>
@@ -726,6 +875,7 @@ body {{
 .summary-stat.has-changes .stat-value {{ color: #c53030; }}
 .summary-stat.all-clear .stat-value {{ color: #276749; }}
 .summary-stat.has-new-resources .stat-value {{ color: #d69e2e; }}
+.summary-stat.has-retractions .stat-value {{ color: #c05621; }}
 
 .model-card {{
     background: white;
@@ -760,6 +910,34 @@ body {{
 .status-badge.new {{ background: #fefcbf; color: #975a16; }}
 .status-badge.unchanged {{ background: #c6f6d5; color: #276749; }}
 .status-badge.error {{ background: #feebc8; color: #9c4221; }}
+.status-badge.retracted {{ background: #fefcbf; color: #c05621; border: 2px solid #ed8936; }}
+
+.model-card.retracted {{ border-left-color: #ed8936; background: #fffaf0; }}
+
+.retraction-alert {{
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #fffaf0;
+    border: 2px solid #ed8936;
+    font-size: 13px;
+}}
+.retraction-alert strong {{
+    color: #c05621;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 6px;
+}}
+.retraction-alert p {{
+    color: #744210;
+    margin: 4px 0;
+}}
+.retraction-alert a {{ color: #c05621; font-weight: 600; }}
+.retraction-alert .change-preview {{
+    margin-top: 6px;
+    font-size: 12px;
+    color: #744210;
+}}
 
 /* Resource alerts */
 .resource-alert {{
@@ -921,6 +1099,11 @@ body {{
 .timeline-entry.has-resource-change {{
     border-left: 3px solid #d69e2e;
 }}
+.timeline-entry.has-retraction {{
+    border-left: 3px solid #ed8936;
+    background: #fffaf0;
+    font-weight: 500;
+}}
 .timeline-date {{ color: #999; white-space: nowrap; min-width: 85px; }}
 .timeline-ago {{ color: #b0b0b0; font-size: 12px; white-space: nowrap; min-width: 80px; }}
 .timeline-model {{ font-weight: 600; min-width: 160px; }}
@@ -958,6 +1141,10 @@ body {{
     <div class="summary-stat {'has-new-resources' if recent_new_resource_count > 0 else ''}">
         <div class="stat-value">{recent_new_resource_count}</div>
         <div class="stat-label">New Resources (7 days)</div>
+    </div>
+    <div class="summary-stat {'has-retractions' if recent_retraction_count > 0 else ''}">
+        <div class="stat-value">{recent_retraction_count}</div>
+        <div class="stat-label">Retractions (7 days)</div>
     </div>
     <div class="summary-stat">
         <div class="stat-value">{total_resources}</div>
@@ -1058,11 +1245,23 @@ def run_check():
                 "changes": [],
                 "resources": resources,
                 "resource_changes": {},
+                "retractions": [],
             })
         elif old_snapshot["hash"] != new_hash:
             changes = detect_changes(old_snapshot["text"], text)
             print(f"  PAGE CHANGES DETECTED ({len(changes)} change groups)")
-            add_to_change_log(model_key, changes, resource_changes)
+
+            # Check for retractions (content recently added, now removed)
+            current_log = load_change_log()
+            retractions = detect_retractions(
+                model_key, changes, resource_changes, current_log
+            )
+            if retractions:
+                print(f"  ⚠️  POTENTIAL RETRACTION(S): {len(retractions)}")
+                for ret in retractions:
+                    print(f"    ↩ {ret['description']}")
+
+            add_to_change_log(model_key, changes, resource_changes, retractions)
             save_snapshot(model_key, text, new_hash, resources)
             results.append({
                 "model": model_key,
@@ -1072,10 +1271,20 @@ def run_check():
                 "changes": changes,
                 "resources": resources,
                 "resource_changes": resource_changes,
+                "retractions": retractions,
             })
         elif resource_changes["added"] or resource_changes["removed"]:
             # Resources changed but main text hash didn't (unlikely but possible)
-            add_to_change_log(model_key, [], resource_changes)
+            current_log = load_change_log()
+            retractions = detect_retractions(
+                model_key, [], resource_changes, current_log
+            )
+            if retractions:
+                print(f"  ⚠️  POTENTIAL RETRACTION(S): {len(retractions)}")
+                for ret in retractions:
+                    print(f"    ↩ {ret['description']}")
+
+            add_to_change_log(model_key, [], resource_changes, retractions)
             save_snapshot(model_key, text, new_hash, resources)
             results.append({
                 "model": model_key,
@@ -1085,6 +1294,7 @@ def run_check():
                 "changes": [],
                 "resources": resources,
                 "resource_changes": resource_changes,
+                "retractions": retractions,
             })
         else:
             print("  No changes")
@@ -1166,6 +1376,15 @@ def write_changes_summary(results: list[dict]):
             for res in rc["removed"]:
                 lines.append(f"- {res['title']}")
             lines.append("")
+
+        # Retraction alerts (most critical, shown first)
+        if r.get("retractions"):
+            for ret in r["retractions"]:
+                lines.append(f"**⚠️ CONTENT RETRACTED:** {ret['description']}\n")
+                if ret["retraction_type"] == "text" and ret.get("preview"):
+                    for line in ret["preview"][:3]:
+                        lines.append(f"> {line[:120]}")
+                lines.append("")
 
         # Page content changes
         if r.get("changes"):
