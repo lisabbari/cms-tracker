@@ -1,5 +1,45 @@
 [
   {
+    "model": "TEAM",
+    "url": "https://www.cms.gov/priorities/innovation/innovation-models/team-model",
+    "detected_at": "2026-12-23T00:06:15.514967+00:00",
+    "changes": [
+      {
+        "type": "added",
+        "count": 3,
+        "preview": [
+          "- updated December 2026",
+          "3-Day SNF Waiver - Qualified SNF List Q1 2027",
+          "12/22/2026 04:06 PM"
+        ],
+        "full": [
+          "- updated December 2026",
+          "3-Day SNF Waiver - Qualified SNF List Q1 2027",
+          "12/22/2026 04:06 PM"
+        ]
+      },
+      {
+        "type": "removed",
+        "count": 3,
+        "preview": [
+          "- updated September 2026",
+          "3-Day SNF Waiver - Qualified SNF List Q3 2026",
+          "12/16/2026 10:11 AM"
+        ],
+        "full": [
+          "- updated September 2026",
+          "3-Day SNF Waiver - Qualified SNF List Q3 2026",
+          "12/16/2026 10:11 AM"
+        ]
+      }
+    ],
+    "resource_changes": {
+      "added": [],
+      "removed": [],
+      "total_current": 34
+    }
+  },
+  {
     "model": "LEAD",
     "url": "https://www.cms.gov/priorities/innovation/innovation-models/lead",
     "detected_at": "2026-12-22T18:38:11.274339+00:00",
